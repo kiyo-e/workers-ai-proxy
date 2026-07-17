@@ -24,6 +24,11 @@ npx wrangler secret put PROXY_API_KEY          # proxy の認証キー (任意�
 npm run deploy
 ```
 
+`wrangler.jsonc` の `vars` で挙動を調整できる:
+
+- `MODEL` … 上流のモデル ID (デフォルト `@cf/zai-org/glm-5.2`)
+- `DROP_PARAMS` … 上流に送らないパラメータ名のカンマ区切り (デフォルト `temperature`。GLM-5.2 は temperature=1 以外を `invalid temperature` エラーで拒否するため)
+
 ローカル開発は `npm run dev`。secrets は `.dev.vars` に置く (`.dev.vars.example` を参考に)。
 
 ```bash

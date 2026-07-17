@@ -3,7 +3,9 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-06-01",
   "vars": {
-    "MODEL": "@cf/zai-org/glm-5.2"
+    "MODEL": "@cf/zai-org/glm-5.2",
+    // GLM-5.2 は temperature=1 以外を拒否するため上流に送らない
+    // "DROP_PARAMS": "temperature"
   }
   // 認証系はすべて secret で設定 (wrangler secret put / .dev.vars):
   //   CLOUDFLARE_ACCOUNT_ID  … Cloudflare Account ID (ダッシュボード右側)

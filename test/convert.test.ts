@@ -43,6 +43,16 @@ assert.equal(oai.messages[4].content, "thanks");
 assert.equal(oai.tool_choice, "auto");
 assert.equal(oai.tools[0].function.name, "get_weather");
 
+// ---- dropParams ----
+const dropped = toOpenAIRequest(
+  { ...req, temperature: 0, top_p: 0.9 },
+  "@cf/zai-org/glm-5.2",
+  { dropParams: ["temperature", "top_p"] },
+) as any;
+assert.ok(!("temperature" in dropped));
+assert.ok(!("top_p" in dropped));
+assert.equal(dropped.max_tokens, 100);
+
 // ---- 非stream response 変換 ----
 const resp = toAnthropicResponse(
   {

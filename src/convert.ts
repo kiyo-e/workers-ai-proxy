@@ -67,7 +67,16 @@ function blockText(content?: string | { type: string; text?: string }[]): string
     .join("\n");
 }
 
-export function toOpenAIRequest(req: AnthropicRequest, model: string) {
+export interface ToOpenAIRequestOptions {
+  /** 上流に送らないパラメータ名 (例: ["temperature", "top_p"]) */
+  dropParams?: string[];
+}
+
+export function toOpenAIRequest(
+  req: AnthropicRequest,
+  model: string,
+  options: ToOpenAIRequestOptions = {},
+) {
   const messages: OpenAIMessage[] = [];
 
   if (req.system) {
@@ -159,6 +168,7 @@ export function toOpenAIRequest(req: AnthropicRequest, model: string) {
             ? "none"
             : { type: "function", function: { name: tc.name } };
   }
+  for (const p of options.dropParams ?? []) delete body[p];
   return body;
 }
 

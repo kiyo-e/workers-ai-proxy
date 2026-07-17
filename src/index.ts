@@ -13,6 +13,8 @@ type Env = {
   PROXY_API_KEY?: string;
   /** デフォルト: @cf/zai-org/glm-5.2 */
   MODEL?: string;
+  /** 上流に送らないパラメータ名 (カンマ区切り。例: "temperature,top_p") */
+  DROP_PARAMS?: string;
 };
 
 const DEFAULT_MODEL = "@cf/zai-org/glm-5.2";
@@ -74,7 +76,13 @@ app.post("/v1/messages", async (c) => {
   const res = await fetch(upstream, {
     method: "POST",
     headers,
-    body: JSON.stringify(toOpenAIRequest(body, model)),
+    body: JSON.stringify(
+      toOpenAIRequest(body, model, {
+        dropParams: c.env.DROP_PARAMS?.split(",")
+          .map((p) => p.trim())
+          .filter(Boolean),
+      }),
+    ),
   });
 
   if (!res.ok) {
